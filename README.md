@@ -1,26 +1,47 @@
-# Occluded-object-detection-with-tracking
+# Occluded-Object-Detection-With-Tracking
 
-A project from a computer vision course that focuses on detecting and tracking occluded objects in video sequences.
+Detects and tracks occluded people in video sequences using YOLOv3 for detection and a centroid-based tracker for trajectories.
 
-## Requirements
+## Quick start
 
-    Python 3
-    OpenCV
-    NumPy
-    
+1. Create and activate a virtual environment:
 
-## Usage
+```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
 
-Clone the repository to your local machine and run the following command:
+2. Install dependencies:
 
-python occluded_object_detection.py
+```bash
+pip install opencv-python numpy
+```
+
+3. Ensure the required files are in place:
+   - `yolov3_training_last.weights` and `yolov3_testing.cfg` in the repo root
+   - A `data_target_tracking/` folder with input `.mp4` files
+
+4. Run the demo:
+
+```bash
+python testing.py
+```
+
+## Project structure
+
+```
+.
+├── testing.py         # Main detection + tracking pipeline
+├── Preprocessing.py   # Dataset preprocessing utilities
+├── masks_to_labels.py # Label conversion helpers
+└── splitter.py        # Train/val split utility
+```
 
 ## Results
 
-The program outputs a video with the occluded objects marked with bounding boxes and their tracking trajectory.
+The pipeline writes output videos with bounding boxes and tracked trajectories.
 
 ## Notes
 
-The project uses a combination of object detection and object tracking algorithms to achieve its results. The object detection is done using YOLOv3 classifier, while the object tracking is done using the centroid algorithm.
-
-This is just a basic implementation and can be improved by using more advanced object detection and tracking algorithms for better results.
+- Requires YOLOv3 weights/config and input videos, which are not stored in this repo.
+- The tracker is centroid-based and can drift under heavy occlusion.
