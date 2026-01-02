@@ -7,13 +7,37 @@ A project from a computer vision course that focuses on detecting and tracking o
     Python 3
     OpenCV
     NumPy
-    
+
+## Quick start
+
+1. Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\\Scripts\\activate
+```
+
+2. Install dependencies:
+
+```bash
+pip install opencv-python numpy
+```
+
+3. Ensure the required files are in place:
+   - `yolov3_training_last.weights` and `yolov3_testing.cfg` in the repo root
+   - A `data_target_tracking/` folder with input `.mp4` files
+
+4. Run the demo:
+
+```bash
+python testing.py
+```
 
 ## Usage
 
 Clone the repository to your local machine and run the following command:
 
-python occluded_object_detection.py
+python testing.py
 
 ## Results
 
